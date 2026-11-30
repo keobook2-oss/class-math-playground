@@ -1,0 +1,1 @@
+{ "data": { "tables": ["games", "worksheets", "worksheet_links", "board_posts", "material_files", "units", "grades"] }, "secrets": ["ADMIN_TOKEN", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"] }
