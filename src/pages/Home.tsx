@@ -6,7 +6,17 @@ import { AttachmentLinks } from '../components/Attachments';
 import { Board } from '../components/Board';
 import { apiUrl, emptyCatalog, request, type Catalog, type Game, type MaterialKind } from '../lib/playground';
 
+const PLAYGROUND_QR_URL = 'https://keobook2-oss.github.io/class-math-playground/#/?grade=2&unit=7';
+
 function MathArtwork(){return <svg className="ocean-art" viewBox="0 0 320 245" fill="none" aria-hidden="true"><circle cx="163" cy="124" r="104" fill="#c6efdf"/><g transform="rotate(-10 154 122)"><rect x="70" y="37" width="151" height="184" rx="12" fill="#174f60" opacity=".12"/><rect x="61" y="29" width="151" height="184" rx="12" fill="#fffef8" stroke="#1a5c68" strokeWidth="2"/><path d="M84 64h102M84 91h102M84 118h102M84 145h102M84 172h102" stroke="#cce5df"/><path d="m99 139 35-65 35 65Z" fill="#d8f2e6" stroke="#1b7f79" strokeWidth="3"/><path d="m116 158 15 15 30-34" stroke="#e9aa55" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/><path d="M77 32v177" stroke="#f0b6a5"/></g><rect x="186" y="124" width="75" height="81" rx="17" fill="#185d69" transform="rotate(11 186 124)"/><path d="m205 152 21 4m-8-13-4 21m-8 17 19 4" stroke="#c5f4db" strokeWidth="4" strokeLinecap="round"/><circle cx="258" cy="65" r="26" fill="#f6c778"/><path d="m248 66 7 7 13-16" stroke="#6d552d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><path d="M42 143H24m9-9v18m212-46h14m-7-7v14" stroke="#278c89" strokeWidth="3" strokeLinecap="round"/><circle cx="45" cy="78" r="5" fill="#e5ac59"/><circle cx="280" cy="155" r="4" fill="#299d92"/></svg>}
+
+function BoardQrCode(){
+ const src=`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&color=124c5c&bgcolor=ffffff&data=${encodeURIComponent(PLAYGROUND_QR_URL)}`;
+ return <div className="ocean-qr-card">
+  <img src={src} alt="우리 반 수학 놀이터 2학년 7단원 QR 코드" width={176} height={176}/>
+  <span>2학년 7단원 바로가기 QR</span>
+ </div>;
+}
 
 function MaterialCard({item,kind,catalog}:{item:Game;kind:MaterialKind;catalog:Catalog}){
  const isWorksheet=kind==='worksheets',grade=catalog.grades.find(g=>g.id===item.grade_id)?.name;
@@ -57,7 +67,7 @@ export default function Home(){
   {menuOpen&&<Modal title="자료 메뉴" onClose={()=>setMenuOpen(false)}><div className="ocean-mobile-navigation">{navigation}</div></Modal>}
   <main className="ocean-main" id="ocean-main" tabIndex={-1}>
    <div className="ocean-topline"><span><Shapes size={15}/>우리 반 수학 놀이터<ChevronRight size={14}/>{isBoard?'게시판':label}{selected&&!isBoard&&<><ChevronRight size={14}/>{selected.name}</>}</span><span className="ocean-welcome">생각하는 즐거움, 발견하는 재미</span></div>
-   <section className="ocean-hero"><div><span className="ocean-hero-note"><Sparkles size={17} aria-hidden="true"/>우리의 생각이 자라는 곳</span><h1>생각을 펼치는<br/>우리 반 수학 놀이터</h1><p>궁금한 활동은 직접 해 보고, 배운 내용은 학습지에 담아요.<br className="desktop-break"/>{' '}나의 학년을 고르고 새로운 발견을 시작해 보세요.</p><span className="ocean-hero-tip"><BookOpen size={16} aria-hidden="true"/>그림을 누르면 자료가 열려요.</span></div><MathArtwork/></section>
+   <section className="ocean-hero"><div><span className="ocean-hero-note"><Sparkles size={17} aria-hidden="true"/>우리의 생각이 자라는 곳</span><h1>생각을 펼치는<br/>우리 반 수학 놀이터</h1><p>궁금한 활동은 직접 해 보고, 배운 내용은 학습지에 담아요.<br className="desktop-break"/>{' '}나의 학년을 고르고 새로운 발견을 시작해 보세요.</p><span className="ocean-hero-tip"><BookOpen size={16} aria-hidden="true"/>그림을 누르면 자료가 열려요.</span></div>{isBoard?<BoardQrCode/>:<MathArtwork/>}</section>
    {isBoard?<Board admin={admin} search={search} onSearch={q=>choose({q:q||null})}/>:<section className="ocean-library" aria-labelledby="library-heading">
     <div className="ocean-library-heading"><div><span className="library-context">{isWorksheet?'생각을 차곡차곡 정리해요':'직접 해 보고 발견해요'}</span><h2 id="library-heading">{selected?.name||'전체 학년'} {label}<span>{items.length.toLocaleString('ko-KR')}개</span></h2></div><label className="search-field"><Search size={19} aria-hidden="true"/><span className="sr-only">{label} 제목 검색</span><input type="search" name="q" autoComplete="off" value={search} onChange={e=>choose({q:e.target.value||null})} placeholder={`${label} 제목으로 찾아보기…`}/></label></div>
     {!isWorksheet&&grade!==null&&units.length>0&&<div className="unit-tabs ocean-unit-tabs" role="group" aria-label="단원 선택"><button className={!unit?'active':''} aria-pressed={!unit} onClick={()=>choose({unit:null,q:null})}>전체 단원</button>{units.map(u=><button key={u.id} aria-pressed={!query&&unit===u.id} className={!query&&unit===u.id?'active':''} onClick={()=>choose({unit:String(u.id),q:null})}>{u.name}</button>)}</div>}
