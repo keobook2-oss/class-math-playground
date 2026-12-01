@@ -13,8 +13,8 @@ function MathArtwork(){return <svg className="ocean-art" viewBox="0 0 320 245" f
 function BoardQrCode(){
  const src=`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&color=124c5c&bgcolor=ffffff&data=${encodeURIComponent(PLAYGROUND_QR_URL)}`;
  return <div className="ocean-qr-card">
-  <img src={src} alt="우리 반 수학 놀이터 바로가기 QR 코드" width={176} height={176}/>
-  <span>수학 놀이터 바로가기 QR</span>
+  <img src={src} alt="수학 놀이터 QR 코드" width={176} height={176}/>
+  <span>수학 놀이터 QR</span>
  </div>;
 }
 
